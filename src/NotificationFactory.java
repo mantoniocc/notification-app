@@ -1,8 +1,21 @@
+import java.util.Map;
+import java.util.function.Supplier;
+
 public class NotificationFactory {
-    public static NotificationService create(NotificationType type) {
-        return switch (type) {
-            case EMAIL -> new EmailNotificationService();
-            case SMS -> new SmsNotificationService();
-        };
+    private final Map<NotificationType, Supplier<NotificationService>> registry;
+
+    public NotificationFactory(){
+        this.registry = Map.of(
+                NotificationType.EMAIL, EmailNotificationService::new,
+                NotificationType.SMS, SmsNotificationService::new
+        );
+    }
+
+    public NotificationService create(NotificationType type){
+        Supplier<NotificationService> supplier = registry.get(type);
+        if (supplier == null) {
+            throw new UnsupportedNotificationTypeException("Unsupported type: " + type);
+        }
+        return supplier.get();
     }
 }
