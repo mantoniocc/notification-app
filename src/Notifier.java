@@ -20,6 +20,14 @@ public class Notifier {
 
         log.info(() -> "Dispatching " + type + " notification");
         NotificationService svc = factory.create(type);
-        svc.sendNotification(message);
+
+        try{
+            svc.sendNotification(message);
+            log.info("Dispatched " + type + " notification successfully");
+        } catch (RuntimeException ex){
+            log.severe(() -> "Failed to dispatch " + type + ": " + ex.getMessage());
+            throw new NotificationDeliveryException("Delivery failed for " + type, ex);
+        }
+
     }
 }
