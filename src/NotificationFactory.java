@@ -7,7 +7,8 @@ public class NotificationFactory {
     public NotificationFactory(){
         this.registry = Map.of(
                 NotificationType.EMAIL, EmailNotificationService::new,
-                NotificationType.SMS, SmsNotificationService::new
+                NotificationType.SMS, SmsNotificationService::new,
+                NotificationType.SLACK, SlackNotificationService::new
         );
     }
 

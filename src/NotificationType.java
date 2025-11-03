@@ -1,3 +1,3 @@
 public enum NotificationType {
-    EMAIL, SMS
+    EMAIL, SMS, SLACK
 }
